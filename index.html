@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technology Development Group - Dr. Ahmed Zewail School</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0066ff;
+            --secondary: #00ccff;
+            --accent: #ff3366;
+            --dark: #0a192f;
+            --light: #f8f9fa;
+            --gray: #8892b0;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Advanced Background Animation */
+        .tech-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 102, 255, 0.1) 0%, transparent 20%),
+                        radial-gradient(circle at 80% 70%, rgba(255, 51, 102, 0.1) 0%, transparent 20%),
+                        radial-gradient(circle at 40% 80%, rgba(0, 204, 255, 0.1) 0%, transparent 20%);
+        }
+
+        .binary-animation {
+            position: absolute;
+            color: rgba(0, 204, 255, 0.1);
+            font-family: monospace;
+            font-size: 14px;
+            animation: floatBinary 20s infinite linear;
+        }
+
+        @keyframes floatBinary {
+            0% {
+                transform: translateY(100vh);
+            }
+            100% {
+                transform: translateY(-100px);
+            }
+        }
+
+        .grid-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 102, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 102, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 40s infinite linear;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translateY(0) translateX(0);
+            }
+            100% {
+                transform: translateY(50px) translateX(50px);
+            }
+        }
+
+        /* Password Page */
+        #password-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: rgba(10, 25, 47, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .password-container {
+            background: rgba(16, 30, 60, 0.9);
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+                        0 0 0 1px rgba(0, 102, 255, 0.2),
+                        inset 0 0 30px rgba(0, 102, 255, 0.1);
+            max-width: 600px;
+            width: 90%;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .password-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+            z-index: -1;
+            border-radius: 27px;
+            animation: borderGlow 3s infinite linear;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% {
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .password-container h1 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-align: center;
+            text-shadow: 0 0 15px rgba(0, 204, 255, 0.5);
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .password-container p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .highlight {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .password-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .password-input {
+            padding: 18px;
+            font-size: 1.2rem;
+            border-radius: 12px;
+            border: 2px solid rgba(0, 102, 255, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+            letter-spacing: 2px;
+        }
+
+        .password-input:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 20px rgba(0, 204, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .password-btn {
+            padding: 18px;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .password-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .password-btn:hover::before {
+            left: 100%;
+        }
+
+        .password-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 102, 255, 0.4);
+        }
+
+        .error-message {
+            color: var(--accent);
+            margin-top: 15px;
+            text-align: center;
+            display: none;
+            font-weight: 500;
+        }
+
+        /* Main Page */
+        #main-page {
+            display: none;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            animation: pageFadeIn 1s ease-out;
+        }
+
+        @keyframes pageFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0 30px;
+        }
+
+        .logo-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tech-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .tech-image:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .main-title {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 102, 255, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Supervisor Section */
+        .supervisor {
+            background: rgba(16, 30, 60, 0.7);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 900px;
+            border: 1px solid rgba(0, 102, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .supervisor::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .supervisor h2 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        .supervisor p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--gray);
+        }
+
+        /* Members Grid */
+        .members-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .member-card {
+            background: rgba(16, 30, 60, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            animation: cardAppear 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .member-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .member-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: var(--primary);
+        }
+
+        .member-card h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 102, 255, 0.2);
+        }
+
+        .member-role {
+            color: #ffcc00;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255, 204, 0, 0.1);
+            border-radius: 25px;
+            font-size: 0.9rem;
+        }
+
+        .activities {
+            list-style-type: none;
+            margin-top: 20px;
+        }
+
+        .activities li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            padding-left: 30px;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+
+        .activities li:hover {
+            color: var(--secondary);
+        }
+
+        .activities li:before {
+            content: "▸";
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .activity-tag {
+            display: inline-block;
+            padding: 5px 15px;
+            margin: 5px;
+            background: rgba(0, 102, 255, 0.15);
+            border-radius: 15px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .activity-tag:hover {
+            background: rgba(0, 102, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        /* Footer Button */
+        .footer-btn {
+            display: block;
+            margin: 60px auto 40px;
+            padding: 20px 60px;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            max-width: 350px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 102, 255, 0.4);
+        }
+
+        /* Hidden Message */
+        .hidden-message {
+            text-align: center;
+            padding: 40px;
+            background: rgba(16, 30, 60, 0.8);
+            border-radius: 20px;
+            margin-top: 40px;
+            display: none;
+            animation: messageAppear 1s ease-out;
+            border: 1px solid rgba(0, 102, 255, 0.2);
+        }
+
+        @keyframes messageAppear {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .student-message {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .member-message {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .goodbye-message {
+            color: #ffcc00;
+            font-size: 1.3rem;
+            margin-top: 30px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* Animation delays for cards */
+        .member-card:nth-child(1) { animation-delay: 0.1s; }
+        .member-card:nth-child(2) { animation-delay: 0.2s; }
+        .member-card:nth-child(3) { animation-delay: 0.3s; }
+        .member-card:nth-child(4) { animation-delay: 0.4s; }
+        .member-card:nth-child(5) { animation-delay: 0.5s; }
+        .member-card:nth-child(6) { animation-delay: 0.6s; }
+        .member-card:nth-child(7) { animation-delay: 0.7s; }
+        .member-card:nth-child(8) { animation-delay: 0.8s; }
+        .member-card:nth-child(9) { animation-delay: 0.9s; }
+        .member-card:nth-child(10) { animation-delay: 1s; }
+        .member-card:nth-child(11) { animation-delay: 1.1s; }
+        .member-card:nth-child(12) { animation-delay: 1.2s; }
+        .member-card:nth-child(13) { animation-delay: 1.3s; }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .members-container {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .password-container {
+                padding: 40px 25px;
+            }
+            
+            .password-container h1 {
+                font-size: 2rem;
+            }
+            
+            .main-title {
+                font-size: 2.2rem;
+            }
+            
+            .members-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-section {
+                gap: 20px;
+            }
+            
+            .tech-image {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .supervisor {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .password-container {
+                padding: 30px 20px;
+            }
+            
+            .main-title {
+                font-size: 1.8rem;
+            }
+            
+            .member-card {
+                padding: 25px;
+            }
+            
+            .footer-btn {
+                padding: 18px 40px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Welcome Audio Notification */
+        .audio-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 102, 255, 0.9);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            display: none;
+            z-index: 1001;
+            animation: notificationSlide 0.5s ease-out;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes notificationSlide {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Advanced Tech Background -->
+    <div class="tech-background">
+        <div class="grid-animation"></div>
+        <!-- Binary code animation -->
+        <div class="binary-animation" style="left: 10%;">10101010 01010101</div>
+        <div class="binary-animation" style="left: 30%; animation-delay: 2s;">11001100 00110011</div>
+        <div class="binary-animation" style="left: 50%; animation-delay: 4s;">11110000 00001111</div>
+        <div class="binary-animation" style="left: 70%; animation-delay: 6s;">10111011 01110101</div>
+        <div class="binary-animation" style="left: 90%; animation-delay: 8s;">01001001 10010010</div>
+    </div>
+
+    <!-- Password Page -->
+    <div id="password-page">
+        <div class="password-container">
+            <h1>Welcome to Technology Development Group</h1>
+            <p>Under the supervision of <span class="highlight">Ms. Yasmin Khalil Farghali</span></p>
+            <p>Technology Development Group at <span class="highlight">Dr. Ahmed Zewail School</span></p>
+            
+            <form class="password-form" id="passwordForm">
+                <input type="password" class="password-input" id="passwordInput" placeholder="Enter password to access" required autocomplete="off">
+                <button type="submit" class="password-btn">Enter</button>
+                <div class="error-message" id="errorMessage">Incorrect password. Please try again.</div>
+            </form>
+            
+            <p style="margin-top: 40px; font-size: 0.9rem; color: var(--gray);">Contact the supervisor for access credentials</p>
+        </div>
+    </div>
+
+    <!-- Main Page -->
+    <div id="main-page">
+        <header>
+            <div class="logo-section">
+                <img src="https://cdn-icons-png.flaticon.com/512/2103/2103655.png" alt="Computer" class="tech-image">
+                <img src="https://cdn-icons-png.flaticon.com/512/3344/3344372.png" alt="Robot" class="tech-image">
+                <img src="https://cdn-icons-png.flaticon.com/512/2103/2103635.png" alt="AI" class="tech-image">
+                <img src="https://cdn-icons-png.flaticon.com/512/2103/2103671.png" alt="Programming" class="tech-image">
+                <img src="https://cdn-icons-png.flaticon.com/512/2821/2821637.png" alt="Circuit" class="tech-image">
+            </div>
+            
+            <h1 class="main-title">Technology Development Group</h1>
+            <p class="subtitle">Dr. Ahmed Zewail School for Science and Technology - Leading innovation and digital transformation</p>
+        </header>
+        
+        <section class="supervisor">
+            <h2>Supervisor & Leader: Ms. Yasmin Khalil Farghali</h2>
+            <p>Head of Technology Development and Leader of the Technology Development Group at Dr. Ahmed Zewail School. She leads an exceptional team of creative students in technology and programming fields, fostering innovation and technical skills.</p>
+        </section>
+        
+        <div class="members-container" id="membersContainer">
+            <!-- Members will be loaded by JavaScript -->
+        </div>
+        
+        <button class="footer-btn" id="finalBtn">Complete</button>
+        
+        <div class="hidden-message" id="hiddenMessage">
+            <!-- Message will appear here -->
+        </div>
+    </div>
+
+    <!-- Audio Notification -->
+    <div class="audio-notification" id="audioNotification">
+        <i class="fas fa-volume-up"></i> Welcome message playing...
+    </div>
+
+    <script>
+        // Members data
+        const members = [
+            {
+                name: "Mohamed Hatem Waheed Ahmed",
+                role: "Technology Development Member",
+                activities: ["ISEF Competitions", "Morse Vital", "Digital Egypt Cubs", "External Projects"]
+            },
+            {
+                name: "Ammar Ahmed Adel Tawfiq",
+                role: "Technology Development Member",
+                activities: ["ISEF Competitions", "Morse Vital", "Digital Egypt Cubs", "External Projects"]
+            },
+            {
+                name: "Nour Awad Kordy",
+                role: "Technology Development Member",
+                activities: ["ISEF Competitions", "Course Vital"]
+            },
+            {
+                name: "Hager Fouad",
+                role: "Technology Development Member",
+                activities: ["ISEF Competitions", "Course Vital"]
+            },
+            {
+                name: "Zizi Hany",
+                role: "Technology Development Member",
+                activities: ["ISEF Competitions", "Course Vital"]
+            },
+            {
+                name: "Hassan Ismail",
+                role: "Technology Development Member",
+                activities: ["ISEF Competitions"]
+            },
+            {
+                name: "Adham Ahmed",
+                role: "Technology Development Member",
+                activities: ["ISEF Competitions", "Course Vital"]
+            },
+            {
+                name: "Islam Youssef",
+                role: "Technology Development Member",
+                activities: ["ISEF Competitions", "Course Vital"]
+            },
+            {
+                name: "Asil Mohamed",
+                role: "Technology Development Member",
+                activities: ["ISEF Competitions", "Course Vital"]
+            },
+            {
+                name: "Seif Hany",
+                role: "Technology Development Member",
+                activities: []
+            },
+            {
+                name: "Yassin Amr",
+                role: "Technology Development Member",
+                activities: ["ISEF Competitions"]
+            },
+            {
+                name: "Youssef Ahmed",
+                role: "Technology Development Member",
+                activities: []
+            },
+            {
+                name: "Mostafa Ahmed",
+                role: "Technology Development Member",
+                activities: []
+            }
+        ];
+
+        // Correct password
+        const correctPassword = "20092010";
+        
+        // DOM elements
+        const passwordPage = document.getElementById('password-page');
+        const mainPage = document.getElementById('main-page');
+        const passwordForm = document.getElementById('passwordForm');
+        const passwordInput = document.getElementById('passwordInput');
+        const errorMessage = document.getElementById('errorMessage');
+        const membersContainer = document.getElementById('membersContainer');
+        const finalBtn = document.getElementById('finalBtn');
+        const hiddenMessage = document.getElementById('hiddenMessage');
+        const audioNotification = document.getElementById('audioNotification');
+        
+        // Password validation
+        passwordForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (passwordInput.value === correctPassword) {
+                // Hide password page and show main page
+                passwordPage.style.display = 'none';
+                mainPage.style.display = 'block';
+                
+                // Show audio notification
+                audioNotification.style.display = 'block';
+                setTimeout(() => {
+                    audioNotification.style.display = 'none';
+                }, 3000);
+                
+                // Display welcome message
+                showWelcomeMessage();
+                
+                // Display members
+                displayMembers();
+            } else {
+                errorMessage.style.display = 'block';
+                passwordInput.value = '';
+                passwordInput.focus();
+                
+                // Shake animation for error
+                passwordInput.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    passwordInput.style.animation = '';
+                }, 500);
+            }
+        });
+
+        // Add shake animation for error
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Display welcome message
+        function showWelcomeMessage() {
+            const welcomeText = "Welcome to the Technology Development Group at our school. Leader Yasmin Khalil welcomes you.";
+            
+            // Create visual welcome message
+            const welcomeDiv = document.createElement('div');
+            welcomeDiv.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: rgba(16, 30, 60, 0.95);
+                padding: 30px 50px;
+                border-radius: 20px;
+                text-align: center;
+                z-index: 1002;
+                border: 2px solid var(--secondary);
+                box-shadow: 0 0 50px rgba(0, 204, 255, 0.5);
+                max-width: 90%;
+                animation: welcomeAnim 2s ease-out;
+            `;
+            
+            welcomeDiv.innerHTML = `
+                <h3 style="color: var(--secondary); margin-bottom: 15px; font-size: 1.8rem;">Welcome!</h3>
+                <p style="color: var(--light); font-size: 1.2rem;">${welcomeText}</p>
+                <div style="margin-top: 20px; color: var(--gray); font-size: 0.9rem;">This message will close automatically</div>
+            `;
+            
+            document.body.appendChild(welcomeDiv);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                welcomeDiv.style.animation = 'fadeOut 0.5s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(welcomeDiv);
+                }, 500);
+            }, 3000);
+        }
+        
+        // Add fadeOut animation
+        const fadeStyle = document.createElement('style');
+        fadeStyle.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+            @keyframes welcomeAnim {
+                0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+                70% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+                100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            }
+        `;
+        document.head.appendChild(fadeStyle);
+        
+        // Display members
+        function displayMembers() {
+            membersContainer.innerHTML = '';
+            
+            members.forEach(member => {
+                const memberCard = document.createElement('div');
+                memberCard.className = 'member-card';
+                
+                let activitiesHTML = '';
+                if (member.activities.length > 0) {
+                    activitiesHTML = '<ul class="activities">';
+                    member.activities.forEach(activity => {
+                        activitiesHTML += `<li><span class="activity-tag">${activity}</span></li>`;
+                    });
+                    activitiesHTML += '</ul>';
+                } else {
+                    activitiesHTML = '<p style="color: var(--gray); margin-top: 20px; font-style: italic;">No activities recorded</p>';
+                }
+                
+                memberCard.innerHTML = `
+                    <h3>${member.name}</h3>
+                    <div class="member-role">${member.role}</div>
+                    ${activitiesHTML}
+                `;
+                
+                membersContainer.appendChild(memberCard);
+            });
+        }
+        
+        // Handle "Complete" button click
+        finalBtn.addEventListener('click', function() {
+            // Show thank you message
+            const thankYouText = "Thank you for your patience and attention.";
+            
+            const thankYouDiv = document.createElement('div');
+            thankYouDiv.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: rgba(16, 30, 60, 0.95);
+                padding: 30px 50px;
+                border-radius: 20px;
+                text-align: center;
+                z-index: 1002;
+                border: 2px solid var(--primary);
+                box-shadow: 0 0 50px rgba(0, 102, 255, 0.5);
+                max-width: 90%;
+                animation: thankYouAnim 1s ease-out;
+            `;
+            
+            thankYouDiv.innerHTML = `
+                <h3 style="color: var(--primary); margin-bottom: 15px; font-size: 1.8rem;">Thank You!</h3>
+                <p style="color: var(--light); font-size: 1.2rem;">${thankYouText}</p>
+                <div style="margin-top: 20px; color: var(--gray); font-size: 0.9rem;">This message will close automatically</div>
+            `;
+            
+            document.body.appendChild(thankYouDiv);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                thankYouDiv.style.animation = 'fadeOut 0.5s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(thankYouDiv);
+                }, 500);
+            }, 3000);
+            
+            // Show hidden message
+            hiddenMessage.innerHTML = `
+                <div class="student-message">Thank you for visiting the lab. We hope not to see you again if you are school students.</div>
+                <div class="member-message">But for group members and teachers, welcome.</div>
+                <div class="goodbye-message">With regards from the Technology Development Group</div>
+            `;
+            hiddenMessage.style.display = 'block';
+            
+            // Scroll to message
+            hiddenMessage.scrollIntoView({ behavior: 'smooth' });
+            
+            // Button animation
+            finalBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                finalBtn.style.transform = '';
+            }, 200);
+        });
+        
+        // Add thankYouAnim
+        const thankYouStyle = document.createElement('style');
+        thankYouStyle.textContent = `
+            @keyframes thankYouAnim {
+                0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+                100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            }
+        `;
+        document.head.appendChild(thankYouStyle);
+        
+        // Add some interactivity to password input
+        passwordInput.addEventListener('input', function() {
+            if (errorMessage.style.display === 'block') {
+                errorMessage.style.display = 'none';
+            }
+        });
+        
+        // Prevent form submission on Enter key in password field
+        passwordInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                passwordForm.dispatchEvent(new Event('submit'));
+            }
+        });
+    </script>
+</body>
+</html>
